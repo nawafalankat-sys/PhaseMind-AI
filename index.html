@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04141b">
+<title>N.A. – PhaseMind AI</title>
+<style>
+:root{--cyan:#16e5ff;--teal:#00d5b2;--ink:#06141c;--glass:rgba(3,24,34,.78);--line:rgba(42,220,238,.42);--muted:#a8c6cf;--white:#f4fbff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--white);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;background:#03121a url('/assets/phase-bg.png') center center/cover fixed no-repeat;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(115deg,rgba(0,10,18,.56),rgba(0,38,43,.28) 48%,rgba(0,10,18,.58))}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px clamp(14px,4vw,56px);background:rgba(1,13,21,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;min-width:220px}.atom{font-size:35px;filter:drop-shadow(0 0 12px var(--cyan))}.brand strong{font-family:Georgia,serif;font-size:clamp(18px,2.2vw,29px);letter-spacing:.3px}.brand em{color:var(--cyan);font-style:normal}.brand small{display:block;color:#c0d8df;font-size:11px;margin-top:4px;letter-spacing:.5px}
+nav{display:flex;gap:clamp(8px,2vw,28px);align-items:center}nav a{color:#d9edf2;text-decoration:none;font-size:13px;padding:10px 4px;border-bottom:2px solid transparent}nav a:hover{color:var(--cyan);border-color:var(--cyan)}
+.lang{background:#0a2632;color:white;border:1px solid var(--line);border-radius:12px;padding:10px}
+.layout{max-width:1500px;margin:auto;padding:26px clamp(12px,3vw,42px) 20px;display:grid;grid-template-columns:220px minmax(0,1fr) 260px;gap:20px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 42px #0008,inset 0 0 25px #00d5b20a;backdrop-filter:blur(14px)}
+.sidebar{padding:18px;height:max-content;position:sticky;top:100px}.side-title{font-weight:700;margin-bottom:15px}.side-link{display:flex;gap:11px;align-items:center;padding:13px 7px;border-bottom:1px solid #8de9f21a;color:#e8f9fc;font-size:13px}.side-link span{font-size:21px;color:var(--cyan)}.side-link small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+main{min-width:0}.hero{text-align:center;padding:28px 12px 20px}.hero h1{font:700 clamp(30px,4.6vw,58px) Georgia,serif;margin:4px 0 12px;text-shadow:0 0 24px #00dff755}.hero h1 em{font-style:normal;color:var(--cyan)}.hero p{font:italic 18px Georgia,serif;color:#d5edf0;margin:0}.motto{color:#63f3e2;margin-top:15px;font:italic 17px Georgia,serif;letter-spacing:2px}
+.workspace{padding:18px;margin:0 auto;max-width:920px}.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);padding-bottom:12px}.tab{flex:1;border:1px solid transparent;border-radius:12px;background:transparent;color:#d9f3f7;padding:12px 8px;cursor:pointer;font-weight:650}.tab.active{border-color:var(--line);background:#00bcd51c;color:var(--cyan);box-shadow:0 0 20px #00d5b222}
+textarea{width:100%;min-height:145px;margin-top:14px;padding:17px;border-radius:15px;border:1px solid #4cb9ce;background:rgba(2,18,29,.82);color:white;resize:vertical;font:15px/1.8 inherit;outline:none}textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00d5b21c}textarea::placeholder{color:#a9c4cd}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}.controls select,.btn,.filebtn{border-radius:30px;padding:12px 17px;border:1px solid var(--line);background:#062331;color:#eefcff;font-weight:650}.controls select{min-width:130px}.btn{cursor:pointer}.btn.primary{background:linear-gradient(100deg,#007eec,#00a6df);border:0;min-width:135px}.btn:disabled{opacity:.55;cursor:wait}.filebtn{cursor:pointer}.filebtn input{display:none}.status{color:#8df6df;font-size:12px;margin-inline-start:auto}
+.preview{display:none;align-items:center;gap:10px;margin-top:10px;color:var(--muted);font-size:12px}.preview img{max-width:90px;max-height:75px;border-radius:8px}
+.note{font-size:11px;color:#a6c1c9;line-height:1.7;margin-top:12px}
+.right-panel{padding:15px;height:max-content;position:sticky;top:100px}.right-panel h3{margin:3px 0 12px;color:var(--cyan)}.diagram{width:100%;height:auto;display:block}.mini{border-top:1px solid #8de9f222;padding:12px 0;font-size:12px;color:#c6dce2;line-height:1.7}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.feature{padding:14px;min-height:120px}.feature b{display:block;color:#fff;margin:8px 0}.feature .ico{font-size:26px;color:var(--cyan)}.feature p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}
+#answer{display:none;margin-top:18px;padding:20px}.answer-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.answer-head h2{margin:0 0 10px}.confidence{font-size:11px;color:#ffe19b;border:1px solid #8b7440;border-radius:20px;padding:6px 10px}.section{border-top:1px solid #a6e9ef24;padding:13px 0}.section h3{font-size:14px;color:#75eaff;margin:0 0 8px}.section p,.section li{font-size:13px;line-height:1.85;color:#e4f4f6}.section ul,.section ol{padding-inline-start:22px}.math{direction:ltr;text-align:left;background:#03121b;border:1px solid var(--line);padding:10px;border-radius:9px;overflow:auto;font-family:monospace;color:#bceeff;margin:6px 0}.warning{border-inline-start:3px solid #e6bd67;background:#4a391b55;padding:10px;border-radius:8px;margin:7px 0;font-size:12px}
+footer{text-align:center;color:#b5d3da;font-size:12px;padding:24px;background:#021019b8;border-top:1px solid var(--line)}
+@media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr)}.right-panel{display:none}.features{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){header{flex-wrap:wrap}.brand{min-width:0}nav{order:3;width:100%;overflow:auto;justify-content:space-between}nav a{white-space:nowrap;font-size:11px}.layout{display:block;padding:12px}.sidebar{display:none}.hero{padding:28px 5px 18px}.hero p{font-size:15px}.workspace{padding:12px}.tabs{gap:2px}.tab{font-size:11px;padding:10px 4px}.controls>*{flex:1}.status{width:100%;margin:4px 0}.features{gap:8px}.feature{padding:12px;min-height:110px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="atom">⚛</div><div><strong>N.A. – <em>PhaseMind AI</em></strong><small>ADVANCED AI FOR METALLURGICAL ENGINEERING</small></div></div>
+ <nav><a href="#home">Home</a><a href="#features">Handbooks</a><a href="#diagram">Phase Diagrams</a><a href="#workspace">AI Assistant</a><a href="#about">About</a></nav>
+ <select class="lang" aria-label="Language"><option>العربية</option><option>English</option></select>
+</header>
+<div class="layout" id="home">
+ <aside class="sidebar glass">
+  <div class="side-title">✦ Our Features</div>
+  <div class="side-link"><span>▧</span><div>Upload Diagram<small>Analyze phase diagrams</small></div></div>
+  <div class="side-link"><span>◉</span><div>Ask Anything<small>Get expert answers</small></div></div>
+  <div class="side-link"><span>⌁</span><div>Draw Diagram<small>Plot with verified data</small></div></div>
+  <div class="side-link"><span>◈</span><div>Metallic Data<small>Alloys & metals</small></div></div>
+  <div class="side-link"><span>▦</span><div>Calculators<small>Useful tools</small></div></div>
+  <div class="side-link"><span>⬡</span><div>3D Visualizer<small>Explore structures</small></div></div>
+  <div class="mini">Engineering<br><b style="font:italic 19px Georgia;color:#fff">Builds the Future</b></div>
+ </aside>
+ <main>
+  <section class="hero"><h1>N.A. – <em>PhaseMind AI</em></h1><p>Your Smart Assistant in Metallurgical Engineering</p><div class="motto">ANALYZE&nbsp; • &nbsp;LEARN&nbsp; • &nbsp;EXPLORE&nbsp; • &nbsp;EXCEL</div></section>
+  <section class="workspace glass" id="workspace">
+   <div class="tabs"><button class="tab active" type="button">✦ Ask a Question</button><button class="tab" type="button" id="uploadTab">▧ Upload Image</button><button class="tab" type="button" id="drawTab">⌁ Draw Diagram</button></div>
+   <textarea id="question" placeholder="اكتب سؤالك عن مخططات الأطوار أو السبائك أو هندسة المعادن... مثال: اشرح مخطط الحديد والكربون Fe-C"></textarea>
+   <div class="preview" id="preview"><img id="previewImg" alt="Image preview"><span id="fileName"></span><button class="btn" id="removeImage" type="button">إزالة الصورة</button></div>
+   <div class="controls">
+    <label class="filebtn">▧ Upload Image<input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <select id="provider" aria-label="AI provider"><option value="gemini">Gemini</option><option value="openai">OpenAI</option></select>
+    <button class="btn primary" id="send" type="button">➤ Analyze</button>
+    <button class="btn" id="clear" type="button">Clear</button>
+    <span class="status" id="status">● Ready</span>
+   </div>
+   <div class="note">يدعم JPG وPNG وWEBP حتى 4 MB. لا تضع مفاتيح API في هذه الصفحة؛ تُحفظ المفاتيح في إعدادات Netlify الآمنة.</div>
+  </section>
+  <section id="answer" class="glass">
+   <div class="answer-head"><h2 id="answerTitle">نتيجة التحليل</h2><span class="confidence" id="confidence"></span></div><div id="answerBody"></div>
+  </section>
+  <section class="features" id="features">
+   <div class="feature glass"><div class="ico">⬡</div><b>Crystal Structures</b><p>Explore atomic arrangements and crystal lattices</p></div>
+   <div class="feature glass"><div class="ico">◉</div><b>Phase Transformations</b><p>Understand phase changes and equilibria</p></div>
+   <div class="feature glass"><div class="ico">♨</div><b>Metallurgy Applications</b><p>From theory to industrial practice</p></div>
+   <div class="feature glass"><div class="ico">⚙</div><b>Engineering Solutions</b><p>Material science learning tools</p></div>
+  </section>
+ </main>
+ <aside class="right-panel glass" id="diagram">
+  <h3>Fe–C Phase Diagram</h3>
+  <svg class="diagram" viewBox="0 0 250 300" role="img" aria-label="Schematic Fe-C phase diagram illustration">
+   <g stroke="#29dff4" stroke-width="1.6" fill="none"><path d="M35 15V260H238"/><path d="M35 15L83 72L122 103L170 125L238 160"/><path d="M35 15L75 150L120 185L170 210L238 232"/><path d="M35 260L75 210L120 185L170 185L238 185"/><path d="M83 72L83 260M122 103V260M170 125V260M238 160V260"/></g>
+   <g fill="#d8fbff" font-size="10"><text x="4" y="18">1600°C</text><text x="4" y="90">1200</text><text x="10" y="160">800</text><text x="10" y="220">400</text><text x="31" y="275">0</text><text x="77" y="275">1</text><text x="118" y="275">2</text><text x="166" y="275">3</text><text x="230" y="275">5</text><text x="108" y="294">Carbon content (wt%)</text><text x="105" y="58">Liquid</text><text x="130" y="147">γ + L</text><text x="48" y="180">γ</text><text x="125" y="230">α + Fe₃C</text></g>
+   <text x="7" y="145" fill="#d8fbff" font-size="10" transform="rotate(-90 7 145)">Temperature</text>
+  </svg>
+  <div class="mini">Illustrative visual only. Use a verified reference diagram for quantitative readings and calculations.</div>
+ </aside>
+</div>
+<footer id="about">N.A. – PhaseMind AI &nbsp; | &nbsp; Designed for Engineering Minds &nbsp; | &nbsp; Nawaf Al-Ankat</footer>
+<script>
+const $=id=>document.getElementById(id);let selectedImage=null;
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function list(title,items,ordered=false){if(!Array.isArray(items)||!items.length)return "";return `<section class="section"><h3>${esc(title)}</h3><${ordered?"ol":"ul"}>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</${ordered?"ol":"ul"}></section>`}
+function text(title,value){return value?`<section class="section"><h3>${esc(title)}</h3><p>${esc(value)}</p></section>`:""}
+$("imageFile").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;if(!["image/jpeg","image/png","image/webp"].includes(f.type)){alert("اختر JPG أو PNG أو WEBP");e.target.value="";return}if(f.size>4*1024*1024){alert("حجم الصورة يجب ألا يتجاوز 4 MB");e.target.value="";return}const r=new FileReader();r.onload=()=>{selectedImage={mimeType:f.type,data:r.result};$("previewImg").src=r.result;$("fileName").textContent=f.name;$("preview").style.display="flex"};r.readAsDataURL(f)});
+function removeImage(){$("imageFile").value="";selectedImage=null;$("preview").style.display="none";$("previewImg").src=""}
+$("removeImage").onclick=removeImage;$("uploadTab").onclick=()=>$("imageFile").click();$("drawTab").onclick=()=>{$("question").value="أريد شرح طريقة رسم مخطط الأطوار لهذه السبيكة. اذكر البيانات الموثوقة المطلوبة قبل الرسم."; $("question").focus()};
+$("clear").onclick=()=>{$("question").value="";removeImage();$("answer").style.display="none";$("status").textContent="● Ready"};
+$("send").onclick=async()=>{const message=$("question").value.trim();if(!message&&!selectedImage){alert("اكتب السؤال أو أرفق صورة أولاً.");return}
+$("send").disabled=true;$("status").textContent="● جاري التحليل...";$("answer").style.display="none";
+try{const res=await fetch("/.netlify/functions/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,provider:$("provider").value,image:selectedImage})});const data=await res.json();if(!res.ok)throw new Error(data.error||"تعذر إكمال التحليل");
+const a=data.analysis||{};$("answerTitle").textContent=a.title||"نتيجة التحليل";$("confidence").textContent=a.confidence||"درجة الثقة غير محددة";
+let html=text("ملخص فهم السؤال",a.summary)+text("السبيكة أو النظام",a.alloy)+list("المعطيات",a.given)+list("المطلوب",a.required)+list("الأطوار",a.phases)+list("خطوات الحل",a.steps,true);
+if(Array.isArray(a.equations)&&a.equations.length)html+=`<section class="section"><h3>المعادلات</h3>${a.equations.map(v=>`<div class="math">${esc(v)}</div>`).join("")}</section>`;
+html+=list("التعويض والحساب",a.calculations,true)+list("النتائج",a.results)+list("ملاحظات علمية والبيانات الناقصة",a.warnings);
+$("answerBody").innerHTML=html||"<p>لم تصل تفاصيل كافية.</p>";$("answer").style.display="block";$("status").textContent="● اكتمل التحليل";$("answer").scrollIntoView({behavior:"smooth"});
+}catch(e){$("status").textContent="● تعذر التحليل";alert(e.message)}finally{$("send").disabled=false}};
+</script>
+</body></html>
