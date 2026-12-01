@@ -1,2 +1,24 @@
-# PhaseMind-AI
-Advanced AI-powered platform for Metallurgical Engineering and Materials Science.
+# PhaseMind AI
+
+## التشغيل
+1. ثبّت Node.js 20+.
+2. فك الضغط وافتح مجلد المشروع في الطرفية.
+3. نفّذ `npm install`.
+4. انسخ `.env.example` إلى `.env`.
+5. ضع مفتاح Gemini و/أو OpenAI داخل `.env`.
+6. نفّذ `npm start`.
+7. افتح http://localhost:3000
+
+اختر Gemini أو OpenAI من القائمة داخل التطبيق. اختر «المحرك المحلي» لتجربة القواعد المضمنة.
+
+## حماية المفاتيح
+المفاتيح محفوظة في `.env` على الخادم ولا توضع داخل HTML. لا تشارك ملف `.env` ولا ترفعه إلى Git.
+
+## مصادر API الرسمية
+- OpenAI Responses API: https://developers.openai.com/api/reference/overview
+- Gemini SDK: https://googleapis.github.io/js-genai/
+
+قد تتطلب طلبات API رصيداً أو فوترة لدى المزود.
+
+## تنبيه علمي
+الربط الفعلي مع النموذج يجعل فهم السؤال وإنتاج التحليل الذكي متاحاً. لكنه لا يجعل النموذج مرجعاً لبيانات الأطوار. يجب تغذية محرك الحساب بمخططات موثقة ونقاط liquidus/solidus/solvus، ثم حساب نسب الأطوار رياضياً من البيانات لا من تخمين النموذج. المخططات التقريبية السابقة تعليمية فقط.
