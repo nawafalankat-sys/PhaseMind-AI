@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>PhaseMind AI | هندسة المعادن</title>
+<style>
+:root{--bg:#0b1020;--panel:#111a2d;--panel2:#172238;--line:#293a55;--text:#edf3ff;--muted:#9aabc5;--blue:#75aaff;--green:#5ed6ad;--gold:#f0c674}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#172746 0,#0b1020 48%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#0b1426ed;border-bottom:1px solid var(--line);padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:bold}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#4b8dff,#50d5b1);display:grid;place-items:center;color:#071426;font-size:22px}
+.brand small{display:block;color:var(--muted);font-size:11px;font-weight:normal;margin-top:4px}
+select,button,textarea{font:inherit}select{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:10px;border-radius:10px}
+main{max-width:980px;margin:auto;padding:28px 16px 60px}.intro{text-align:center;margin:26px auto 30px;max-width:700px}.intro h1{font-size:clamp(25px,5vw,36px);margin:12px 0}.intro p{color:var(--muted);line-height:1.9}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}.chip{border:1px solid var(--line);background:#111a2d;color:#cbd8ec;padding:9px 12px;border-radius:20px;font-size:12px}
+.panel{background:#101a2d;border:1px solid var(--line);border-radius:18px;padding:16px;margin:16px 0;box-shadow:0 12px 32px #0002}
+textarea{width:100%;min-height:125px;resize:vertical;background:#0b1426;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:14px;line-height:1.8;outline:none}
+textarea:focus{border-color:var(--blue)}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{border:0;border-radius:11px;padding:12px 17px;cursor:pointer;font-weight:bold}.send{background:var(--blue);color:#071426}.send:disabled{opacity:.5;cursor:wait}.attach{background:#24334c;color:#dbe7fa}.clear{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.filelabel{font-size:13px;color:#dbe7fa}.filelabel input{max-width:190px;color:var(--muted)}
+.preview{display:none;align-items:center;gap:12px;margin-top:12px;color:var(--muted);font-size:12px}.preview img{max-width:120px;max-height:100px;border-radius:9px;border:1px solid var(--line)}
+.status{color:var(--green);font-size:12px;margin-right:auto}.note{color:var(--muted);font-size:11px;line-height:1.8;margin-top:10px}
+#answer{display:none}.answer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.answer-head h2{font-size:20px;margin:5px 0 14px}.confidence{font-size:11px;color:var(--gold);border:1px solid #66552d;padding:6px 9px;border-radius:20px}
+.section{border-top:1px solid var(--line);padding:13px 0}.section h3{font-size:15px;color:#a9caff;margin:0 0 8px}.section p,.section li{line-height:1.9;color:#e0e9f7;font-size:14px}.section ul,.section ol{padding-right:22px;margin:5px 0}
+.math{direction:ltr;text-align:left;background:#0a1424;border:1px solid var(--line);padding:10px;border-radius:9px;overflow:auto;font-family:monospace;white-space:pre-wrap;color:#bfe2ff}
+.warning{border-right:3px solid var(--gold);background:#302819;padding:10px 12px;border-radius:8px;color:#f3dcae;font-size:13px;line-height:1.8;margin:8px 0}
+footer{text-align:center;color:#71839e;font-size:11px;padding:20px}
+@media(max-width:600px){header{padding:11px 13px}.brand{font-size:14px}.logo{width:36px;height:36px}main{padding:15px 12px 40px}.panel{padding:12px}.actions>*{flex:1}.filelabel{width:100%}.filelabel input{max-width:100%;display:block;margin-top:8px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">⚗</div><div>PhaseMind AI<small>Advanced AI for Metallurgical Engineering</small></div></div>
+ <select id="provider" aria-label="مزود الذكاء الاصطناعي"><option value="gemini">Gemini</option><option value="openai">OpenAI</option></select>
+</header>
+<main>
+ <section class="intro">
+  <div style="font-size:42px">⚙️</div>
+  <h1>مساعدك الذكي في هندسة المعادن</h1>
+  <p>أرسل سؤالاً أو صورة لمسألة في هندسة المواد ومخططات الأطوار. سيستخرج المساعد المعطيات والمطلوب، ثم يشرح خطوات الحل والمعادلات والنتائج بالعربية.</p>
+  <div class="chips"><span class="chip">Phase Diagrams</span><span class="chip">Lever Rule</span><span class="chip">Alloys</span><span class="chip">Heat Treatment</span><span class="chip">Material Properties</span></div>
+ </section>
+ <section class="panel">
+  <textarea id="question" placeholder="اكتب سؤالك هنا... مثال: حلل سبيكة Fe-C عند درجة حرارة وتركيب محددين، وحدد الأطوار والمطلوب."></textarea>
+  <div class="preview" id="preview"><img id="previewImg" alt="معاينة الصورة"><span id="fileName"></span><button class="clear" id="removeImage" type="button">إزالة الصورة</button></div>
+  <div class="actions">
+   <label class="filelabel">إرفاق صورة السؤال <input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+   <button class="send" id="send">حلّل السؤال ←</button>
+   <button class="clear" id="clear" type="button">مسح</button>
+   <span class="status" id="status">● جاهز</span>
+  </div>
+  <div class="note">الصور المدعومة: JPG وPNG وWEBP، بحد أقصى 8 MB. لا تضع مفاتيح API في هذه الصفحة؛ تحفظ المفاتيح في إعدادات الخادم فقط.</div>
+ </section>
+ <section class="panel" id="answer">
+  <div class="answer-head"><h2 id="answerTitle">نتيجة التحليل</h2><span class="confidence" id="confidence"></span></div>
+  <div id="answerBody"></div>
+ </section>
+</main>
+<footer>PhaseMind AI · مساعد تعليمي متخصص في هندسة المواد والمعادن</footer>
+<script>
+const $=id=>document.getElementById(id);
+let selectedImage=null;
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function addList(title,items,ordered=false){
+ if(!Array.isArray(items)||!items.length)return "";
+ return `<section class="section"><h3>${escapeHtml(title)}</h3><${ordered?"ol":"ul"}>${items.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</${ordered?"ol":"ul"}></section>`;
+}
+function addText(title,value){
+ if(!value)return "";
+ return `<section class="section"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(value)}</p></section>`;
+}
+$("imageFile").addEventListener("change",async e=>{
+ const file=e.target.files?.[0]; if(!file)return;
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){alert("اختر صورة JPG أو PNG أو WEBP.");e.target.value="";return;}
+ if(file.size>8*1024*1024){alert("حجم الصورة يجب ألا يتجاوز 8 MB.");e.target.value="";return;}
+ const reader=new FileReader();
+ reader.onload=()=>{selectedImage={mimeType:file.type,data:reader.result};$("previewImg").src=reader.result;$("fileName").textContent=file.name;$("preview").style.display="flex";};
+ reader.readAsDataURL(file);
+});
+function removeImage(){$("imageFile").value="";selectedImage=null;$("preview").style.display="none";$("previewImg").src="";}
+$("removeImage").addEventListener("click",removeImage);
+$("clear").addEventListener("click",()=>{$("question").value="";removeImage();$("answer").style.display="none";$("status").textContent="● جاهز";});
+$("send").addEventListener("click",async()=>{
+ const message=$("question").value.trim();
+ if(!message&&!selectedImage){alert("اكتب السؤال أو أرفق صورته أولاً.");return;}
+ $("send").disabled=true;$("status").textContent="● جارٍ التحليل...";
+ $("answer").style.display="none";
+ try{
+  const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,provider:$("provider").value,image:selectedImage})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"تعذر إكمال التحليل.");
+  const a=data.analysis||{};
+  $("answerTitle").textContent=a.title||"نتيجة التحليل";
+  $("confidence").textContent=a.confidence||"درجة الثقة غير محددة";
+  let html="";
+  html+=addText("ملخص فهم السؤال",a.summary);
+  html+=addText("السبيكة أو النظام",a.alloy);
+  html+=addList("المعطيات",a.given);
+  html+=addList("المطلوب",a.required);
+  html+=addList("الأطوار",a.phases);
+  html+=addList("خطوات الحل",a.steps,true);
+  if(Array.isArray(a.equations)&&a.equations.length)html+=`<section class="section"><h3>المعادلات</h3>${a.equations.map(v=>`<div class="math">${escapeHtml(v)}</div>`).join("")}</section>`;
+  html+=addList("التعويض والحساب",a.calculations,true);
+  html+=addList("النتائج",a.results);
+  html+=addList("ملاحظات علمية والبيانات الناقصة",a.warnings);
+  $("answerBody").innerHTML=html||"<p>لم تصل تفاصيل كافية من النموذج.</p>";
+  $("answer").style.display="block";$("status").textContent="● اكتمل التحليل";$("answer").scrollIntoView({behavior:"smooth",block:"start"});
+ }catch(err){$("status").textContent="● تعذر التحليل";alert(err.message);}
+ finally{$("send").disabled=false;}
+});
+</script>
+</body>
+</html>
